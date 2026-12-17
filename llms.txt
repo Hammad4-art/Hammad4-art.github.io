@@ -1,0 +1,19 @@
+# Studio Hammad
+
+> Studio Hammad is the website of Hammad Mahmood, a senior product designer (UI/UX) with 6+ years of experience in enterprise and B2B software, fintech and e-commerce. He shares free design resources (playbooks, Figma plugins and AI workflows) and takes calls for portfolio reviews, product UX audits and 1:1 mentoring.
+
+Hammad works remotely with US companies and is based in Islamabad, Pakistan. His work covers design systems, consumer and business products, A/B testing, research and Figma plugins that automate design-system work. He has worked on products for companies including American Express, Cardlytics, Fiserv, PetSmart, Lowe's, Macy's, Walmart and Warner Music, and helped grow a design and development agency from $100K to $800K in revenue.
+
+## Free design resources
+- [Design toolkit (all resources)](https://studiohammad.com/resources/): playbooks, Figma plugins and AI workflows from real client work. Free, no email needed.
+- [Design System Playbook (PDF)](https://studiohammad.com/resources/files/Design-System-Playbook_Hammad-Mahmood.pdf): from a Figma file to a coded component library that AI agents can pull from.
+- [AI Short Film Playbook (PDF)](https://studiohammad.com/resources/files/AI-Short-Film-Playbook_Hammad-Mahmood.pdf): how a 54-second film trailer was made with AI, with prompts, mistakes and ways to spend fewer credits.
+- Figma plugins (free, on the toolkit page): Component Audit (grades a component against a Definition of Done), Component Spec Sheet (variants, states, anatomy, tokens and dimensions) and JSON Extractor (turns a component set into JSON for AI coding tools).
+
+## Work with Hammad
+- [Book a 15-minute call](https://cal.com/hammad-mahmood/15min): portfolio review, product UX audit or 1:1 design mentoring.
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/hammad-mahmood/)
+- [Instagram](https://www.instagram.com/hammad.dezign/)
+- [Dribbble](https://dribbble.com/Hammad_Mahmood_)
