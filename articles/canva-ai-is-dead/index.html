@@ -165,7 +165,8 @@ main.wrap{padding-top:74px}
 .btn-sm{padding:11px 16px;font-size:14.5px;border-radius:13px}
 
 /* article header */
-.crumbs{font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin:34px 0 0}
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin:34px 0 0}
+.crumbs .when{display:inline-flex;align-items:center;gap:14px}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
 .crumbs span{margin:0 6px;opacity:.6}
 .head{padding:22px 0 40px}
@@ -253,8 +254,19 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .card .tx{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
 .card h3{font:600 20px/1.28 "Poppins",sans-serif;letter-spacing:-.02em}
 .card p{color:var(--body);font-size:15.5px;line-height:1.55;margin-top:8px}
-.card .meta{margin-top:auto;padding-top:16px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
-.hero{padding:44px 0 6px;max-width:760px}
+.card .meta{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
+.rt{display:inline-flex;align-items:center;gap:6px}.rt svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* all-articles list: image left, text right */
+.cards.list{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:34px;margin-bottom:60px}
+.cards.list .card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);border-radius:24px}
+.cards.list .card .cv{position:relative;aspect-ratio:auto;min-height:220px}
+.cards.list .card .cv img{position:absolute;inset:0}
+.cards.list .card .tx{padding:26px 30px 24px}
+.cards.list .card h3{font-size:22px}
+@media (max-width:640px){.cards.list{gap:14px}.cards.list .card{grid-template-columns:112px minmax(0,1fr);border-radius:20px}.cards.list .card .cv{min-height:0}.cards.list .card .tx{padding:14px 16px 14px}.cards.list .card h3{font-size:16.5px;line-height:1.3}.cards.list .card p{display:none}.cards.list .card .meta{padding-top:12px;font-size:13px}}
+.rule{border:0;height:1px;background:var(--line);margin:30px 0 0}
+.hero{padding:44px 0 6px}
 .hero .dek{margin-top:16px}
 
 /* footer: minimal, with the spider sitting on the call button */
@@ -280,7 +292,7 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .sp .sp-leg.r{clip-path:inset(104px 0 0 42px);transform-origin:52.5px 105px}
 .foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:#A9A097}
 .foot .bottom>div{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}.foot .bottom a{text-decoration:none}.foot .bottom a:hover{color:#fff}
-@media (max-width:760px){.foot .ask{grid-template-columns:1fr}}
+@media (max-width:760px){.foot .ask{grid-template-columns:1fr}.sp{right:84px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -292,12 +304,12 @@ h1 .o,.sec-h .o{color:var(--orange)}
   <a class="go btn btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener">Book a call</a>
 </nav>
 <main id="main" class="wrap">
-  <p class="crumbs"><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p>
+  <div class="crumbs"><p><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p><p class="when"><time datetime="2026-12-17">17 Dec, 2026</time><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>4 min<span class="sr"> read</span></span></p></div>
   <header class="head">
     <div>
       <h1>Canva AI is dead. Long live Cora</h1>
       <p class="dek">Canva paused its big AI launch, rebuilt it from scratch and came back with Cora, one agent that builds whole projects inside Canva. Here is what it does, with screenshots from Canva&#x27;s launch.</p>
-      <div class="byline"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer &middot; <time datetime="2026-12-17">17 December 2026</time> &middot; 4 min read</span></div>
+      <div class="byline"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer</span></div>
     </div>
     
   </header>
@@ -345,18 +357,18 @@ h1 .o,.sec-h .o{color:var(--orange)}
       <div class="side-cta"><b>Free design toolkit</b><span>Playbooks, Figma plugins and AI workflows from real client work. No email needed.</span><a class="btn" href="/resources/">Take a look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </aside>
   </div>
-  <section class="more" aria-labelledby="more-h"><h2 class="sec-h" id="more-h">Keep <span class="o">reading</span></h2><div class="cards"><a class="card" href="/articles/chatgpt-skydive/"><span class="cv"><img src="/articles/chatgpt-skydive/illustrator-done.jpg" alt="" loading="lazy" style="object-position:center"></span><span class="tx">
+  <section class="more" aria-labelledby="more-h"><h2 class="sec-h" id="more-h">Keep <span class="o">reading</span></h2><div class="cards"><a class="card" href="/articles/chatgpt-skydive/"><span class="cv"><img src="/articles/chatgpt-skydive/meet-skydive.jpg" alt="" loading="lazy" style="object-position:center"></span><span class="tx">
   <h3>ChatGPT Skydive: what it is and how designers can use it</h3>
   <p>OpenAI&#x27;s Skydive lets ChatGPT see your Mac screen and click, type and draw for you. What it does, who gets it, what it costs, and how I&#x27;d use it in design work.</p>
-  <span class="meta">17 December 2026 &middot; 7 min read</span>
+  <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>7 min<span class="sr"> read</span></span></span>
 </span></a><a class="card" href="/articles/whats-new-in-nano-banana-3/"><span class="cv"><img src="/articles/whats-new-in-nano-banana-3/cover.jpg" alt="" loading="lazy"></span><span class="tx">
   <h3>What&#x27;s new in Nano Banana 3, and how designers can use it</h3>
   <p>Nano Banana 3 splits images into layers, recolours with hex codes and outputs SVG. What&#x27;s new, where to use it, and my real test as a product designer.</p>
-  <span class="meta">17 December 2026 &middot; 4 min read</span>
+  <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>4 min<span class="sr"> read</span></span></span>
 </span></a><a class="card" href="/articles/how-to-train-claude-on-your-design-system/"><span class="cv"><img src="/articles/how-to-train-claude-on-your-design-system/cover.jpg" alt="" loading="lazy"></span><span class="tx">
   <h3>How to train Claude on your design system (DESIGN.md isn&#x27;t enough)</h3>
   <p>To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.</p>
-  <span class="meta">17 December 2026 &middot; 6 min read</span>
+  <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></span>
 </span></a></div></section>
 </main>
 <footer class="foot"><div class="wrap">

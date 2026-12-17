@@ -59,7 +59,7 @@
    "image": "https://studiohammad.com/articles/chatgpt-skydive/og.png",
    "articleSection": "AI for designers",
    "keywords": "ChatGPT, Skydive, OpenAI, computer use, AI agents, design tools",
-   "wordCount": 1515
+   "wordCount": 1543
   },
   {
    "@type": "Person",
@@ -166,7 +166,8 @@ main.wrap{padding-top:74px}
 .btn-sm{padding:11px 16px;font-size:14.5px;border-radius:13px}
 
 /* article header */
-.crumbs{font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin:34px 0 0}
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin:34px 0 0}
+.crumbs .when{display:inline-flex;align-items:center;gap:14px}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
 .crumbs span{margin:0 6px;opacity:.6}
 .head{padding:22px 0 40px}
@@ -254,8 +255,19 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .card .tx{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
 .card h3{font:600 20px/1.28 "Poppins",sans-serif;letter-spacing:-.02em}
 .card p{color:var(--body);font-size:15.5px;line-height:1.55;margin-top:8px}
-.card .meta{margin-top:auto;padding-top:16px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
-.hero{padding:44px 0 6px;max-width:760px}
+.card .meta{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
+.rt{display:inline-flex;align-items:center;gap:6px}.rt svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* all-articles list: image left, text right */
+.cards.list{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:34px;margin-bottom:60px}
+.cards.list .card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);border-radius:24px}
+.cards.list .card .cv{position:relative;aspect-ratio:auto;min-height:220px}
+.cards.list .card .cv img{position:absolute;inset:0}
+.cards.list .card .tx{padding:26px 30px 24px}
+.cards.list .card h3{font-size:22px}
+@media (max-width:640px){.cards.list{gap:14px}.cards.list .card{grid-template-columns:112px minmax(0,1fr);border-radius:20px}.cards.list .card .cv{min-height:0}.cards.list .card .tx{padding:14px 16px 14px}.cards.list .card h3{font-size:16.5px;line-height:1.3}.cards.list .card p{display:none}.cards.list .card .meta{padding-top:12px;font-size:13px}}
+.rule{border:0;height:1px;background:var(--line);margin:30px 0 0}
+.hero{padding:44px 0 6px}
 .hero .dek{margin-top:16px}
 
 /* footer: minimal, with the spider sitting on the call button */
@@ -281,7 +293,7 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .sp .sp-leg.r{clip-path:inset(104px 0 0 42px);transform-origin:52.5px 105px}
 .foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:#A9A097}
 .foot .bottom>div{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}.foot .bottom a{text-decoration:none}.foot .bottom a:hover{color:#fff}
-@media (max-width:760px){.foot .ask{grid-template-columns:1fr}}
+@media (max-width:760px){.foot .ask{grid-template-columns:1fr}.sp{right:84px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -293,16 +305,16 @@ h1 .o,.sec-h .o{color:var(--orange)}
   <a class="go btn btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener">Book a call</a>
 </nav>
 <main id="main" class="wrap">
-  <p class="crumbs"><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p>
+  <div class="crumbs"><p><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p><p class="when"><time datetime="2026-12-17">17 Dec, 2026</time><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>7 min<span class="sr"> read</span></span></p></div>
   <header class="head">
     <div>
       <h1>ChatGPT Skydive: what it is and how designers can use it</h1>
       <p class="dek">OpenAI&#x27;s Skydive lets ChatGPT see your Mac screen and click, type and draw for you. What it does, who gets it, what it costs, and how I&#x27;d use it in design work.</p>
-      <div class="byline"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer &middot; <time datetime="2026-12-17">17 December 2026</time> &middot; 7 min read</span></div>
+      <div class="byline"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer</span></div>
     </div>
     
   </header>
-  <figure class="cover cover-wide"><img src="illustrator-done.jpg" alt="A Swiss railway style clock Skydive built in Adobe Illustrator, with its checklist of ideas ticked off" width="981" height="520" fetchpriority="high"><figcaption>Source: OpenAI launch livestream</figcaption></figure>
+  <figure class="cover cover-wide"><img src="meet-skydive.jpg" alt="OpenAI&#x27;s Meet Skydive announcement: the Skydive icon surrounded by app windows it can use" width="1400" height="1000" fetchpriority="high"><figcaption>Source: openai.com/index/meet-skydive</figcaption></figure>
   <div class="layout">
     <article class="prose">
 <p class="short"><strong>Short answer:</strong> Skydive is a new mode in the ChatGPT desktop app for Mac that sees your screen and uses your computer for you. You tell it what you want, by voice or by typing, and it clicks, types and moves through your apps while you watch. It can also draw on top of your screen to show you where to click. As of 17 December 2026 it's on ChatGPT Pro (outside the EEA, UK and Switzerland) and Business Premium seats.</p>
@@ -316,10 +328,11 @@ h1 .o,.sec-h .o{color:var(--orange)}
 <h2 id="what-does-it-look-like-in-real-design-tools">What does it look like in real design tools?</h2>
 <p>The launch livestream is worth watching because they used it on real creative work, not just a spreadsheet.</p>
 <p>They opened Excalidraw and asked Skydive to diagram the conversation as they talked. It drew boxes, colours and arrows live while the team explained how the product works.</p>
-<figure><img src="excalidraw.jpg" alt="An Excalidraw diagram Skydive drew live while the team talked, with boxes for speed, audio and video understanding" loading="lazy" width="981" height="520"><figcaption>Skydive turning a conversation into an Excalidraw diagram in real time. Source: OpenAI launch livestream</figcaption></figure>
+<figure><img src="excalidraw.jpg" alt="An Excalidraw diagram Skydive drew live while the team talked, with boxes for speed, audio and video understanding" loading="lazy" width="981" height="578"><figcaption>Skydive turning a conversation into an Excalidraw diagram in real time. Source: OpenAI launch livestream</figcaption></figure>
 <p>Then they opened Adobe Illustrator. One of the presenters said he had never used it. He asked for a square document and a school clock with numbers and hands set to the current time. Then he asked for ideas on how to make it look like a Swiss railway clock. Skydive wrote the ideas next to the canvas, with a reference sketch.</p>
-<figure><img src="illustrator-ideas.jpg" alt="Illustrator with a simple clock on the artboard and Skydive&#x27;s notes beside it: bold bars, not numerals; broad black hands; red seconds paddle" loading="lazy" width="981" height="520"><figcaption>Skydive suggests a direction on screen before touching the artboard. Source: OpenAI launch livestream</figcaption></figure>
+<figure><img src="illustrator-ideas.jpg" alt="Illustrator with a simple clock on the artboard and Skydive&#x27;s notes beside it: bold bars, not numerals; broad black hands; red seconds paddle" loading="lazy" width="981" height="578"><figcaption>Skydive suggests a direction on screen before touching the artboard. Source: OpenAI launch livestream</figcaption></figure>
 <p>He told it to build those ideas and tick them off as it went. The clock ended up with bold bars instead of numbers, broad black hands, fine minute ticks and the red seconds paddle, all made with Illustrator's own tools and saved as a real Illustrator file.</p>
+<figure><img src="illustrator-done.jpg" alt="The finished Swiss railway style clock in Illustrator with every idea ticked off" loading="lazy" width="981" height="578"><figcaption>The finished clock, with each idea checked off. Source: OpenAI launch livestream</figcaption></figure>
 <p>The last demo was the one that hit hardest. Danny Kurtzman and Steve Way, co-founders of The Good Bad Things, edited a video in Premiere entirely by voice: cut at a timecode, move the clip to a new sequence, zoom in, set saturation to 130, raise the audio, export. One of them started editing as a teenager and lost the use of a keyboard after an injury; now he's editing again, at his old pace. That's a reminder that accessibility is a design topic, not a side note.</p>
 <h2 id="how-do-you-get-skydive">How do you get Skydive?</h2>
 <p>From <a href="https://help.openai.com/articles/20001745" target="_blank" rel="noopener">OpenAI's help article</a>, as of 17 December 2026:</p>
@@ -363,15 +376,15 @@ h1 .o,.sec-h .o{color:var(--orange)}
   <section class="more" aria-labelledby="more-h"><h2 class="sec-h" id="more-h">Keep <span class="o">reading</span></h2><div class="cards"><a class="card" href="/articles/how-to-train-claude-on-your-design-system/"><span class="cv"><img src="/articles/how-to-train-claude-on-your-design-system/cover.jpg" alt="" loading="lazy"></span><span class="tx">
   <h3>How to train Claude on your design system (DESIGN.md isn&#x27;t enough)</h3>
   <p>To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.</p>
-  <span class="meta">17 December 2026 &middot; 6 min read</span>
+  <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></span>
 </span></a><a class="card" href="/articles/canva-ai-is-dead/"><span class="cv"><img src="/articles/canva-ai-is-dead/cora-page.jpg" alt="" loading="lazy" style="object-position:center top"></span><span class="tx">
   <h3>Canva AI is dead. Long live Cora</h3>
   <p>Canva paused its big AI launch, rebuilt it from scratch and came back with Cora, one agent that builds whole projects inside Canva. Here is what it does, with screenshots from Canva&#x27;s launch.</p>
-  <span class="meta">17 December 2026 &middot; 4 min read</span>
+  <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>4 min<span class="sr"> read</span></span></span>
 </span></a><a class="card" href="/articles/whats-new-in-nano-banana-3/"><span class="cv"><img src="/articles/whats-new-in-nano-banana-3/cover.jpg" alt="" loading="lazy"></span><span class="tx">
   <h3>What&#x27;s new in Nano Banana 3, and how designers can use it</h3>
   <p>Nano Banana 3 splits images into layers, recolours with hex codes and outputs SVG. What&#x27;s new, where to use it, and my real test as a product designer.</p>
-  <span class="meta">17 December 2026 &middot; 4 min read</span>
+  <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>4 min<span class="sr"> read</span></span></span>
 </span></a></div></section>
 </main>
 <footer class="foot"><div class="wrap">
