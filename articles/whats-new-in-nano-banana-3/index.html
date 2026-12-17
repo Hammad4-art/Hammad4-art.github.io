@@ -258,14 +258,43 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .card .meta{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
 .rt{display:inline-flex;align-items:center;gap:6px}.rt svg{flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* all-articles list: image left, text right */
-.cards.list{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:34px;margin-bottom:60px}
-.cards.list .card{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);border-radius:24px}
-.cards.list .card .cv{position:relative;aspect-ratio:auto;min-height:220px}
-.cards.list .card .cv img{position:absolute;inset:0}
-.cards.list .card .tx{padding:26px 30px 24px}
-.cards.list .card h3{font-size:22px}
-@media (max-width:640px){.cards.list{gap:14px}.cards.list .card{grid-template-columns:112px minmax(0,1fr);border-radius:20px}.cards.list .card .cv{min-height:0}.cards.list .card .tx{padding:14px 16px 14px}.cards.list .card h3{font-size:16.5px;line-height:1.3}.cards.list .card p{display:none}.cards.list .card .meta{padding-top:12px;font-size:13px}}
+/* all-articles page: latest feature, month groups, 3-up grid, view all */
+.sub{font-size:clamp(17px,1.8vw,19px);line-height:1.55;color:var(--body);margin-top:14px;max-width:600px}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.search{position:relative;flex:0 1 300px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;font:500 15px/1 "Satoshi",sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:14px;padding:13px 14px 13px 40px;box-shadow:0 0 0 1px var(--line)}
+.search input:focus{outline:none;box-shadow:0 0 0 2px var(--orange)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 14px/1 "Satoshi",sans-serif;color:var(--body);background:var(--card);border:0;border-radius:999px;padding:10px 15px;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.card .lab{align-self:flex-start;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-text);background:#FFF1E8;border-radius:999px;padding:7px 11px;margin-bottom:14px}
+.card.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:34px;border-radius:28px}
+.card.feat .cv{position:relative;aspect-ratio:16/10}
+.card.feat .cv img{position:absolute;inset:0}
+.card.feat .tx{padding:34px 36px 30px;justify-content:center}
+.card.feat h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.03em}
+.card.feat p{font-size:17px;margin-top:12px}
+.card.feat .meta{margin-top:0;padding-top:26px}
+.month{margin-top:56px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font:600 22px/1.2 "Poppins",sans-serif;letter-spacing:-.02em}
+.mh span{font:500 14px/1 "Satoshi",sans-serif;color:var(--muted);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.grid .card h3{font-size:19px}
+.grid .card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.x,.month.x{display:none}
+#all{position:relative;margin-bottom:60px}
+#all.clip::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-2px;height:280px;background:linear-gradient(180deg,rgba(247,247,247,0) 0%,rgba(247,247,247,.85) 55%,var(--paper) 100%);pointer-events:none}
+.viewall{display:flex;justify-content:center;margin:-40px 0 70px;position:relative;z-index:1}
+.viewall button{display:inline-flex;flex-direction:column;align-items:center;gap:8px;font:600 15px/1 "Poppins",sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;padding:8px 14px}
+.viewall button svg{width:38px;height:38px;padding:9px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 20px -14px rgba(23,19,15,.5);animation:nudge 1.8s ease-in-out infinite}
+.viewall button:hover svg{background:var(--ink);color:#fff}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.viewall button svg{animation:none}}
+.empty{margin:40px 0 80px;color:var(--muted);font-size:17px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.feat{grid-template-columns:minmax(0,1fr)}.card.feat .tx{padding:24px 24px 22px}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}.grid .card{display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:20px}.grid .card .cv{position:relative;aspect-ratio:auto}.grid .card .cv img{position:absolute;inset:0}.grid .card .tx{padding:14px 16px}.grid .card h3{font-size:16.5px;line-height:1.3}.grid .card p{display:none}.grid .card .meta{padding-top:12px;font-size:13px}.month{margin-top:40px}.mh{font-size:19px}.search{flex-basis:100%}}
 .rule{border:0;height:1px;background:var(--line);margin:30px 0 0}
 .hero{padding:44px 0 6px}
 .hero .dek{margin-top:16px}
@@ -362,15 +391,15 @@ h1 .o,.sec-h .o{color:var(--orange)}
       <div class="side-cta"><b>Free design toolkit</b><span>Playbooks, Figma plugins and AI workflows from real client work. No email needed.</span><a class="btn" href="/resources/">Take a look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </aside>
   </div>
-  <section class="more" aria-labelledby="more-h"><h2 class="sec-h" id="more-h">Keep <span class="o">reading</span></h2><div class="cards"><a class="card" href="/articles/canva-ai-is-dead/"><span class="cv"><img src="/articles/canva-ai-is-dead/cora-page.jpg" alt="" loading="lazy" style="object-position:center top"></span><span class="tx">
+  <section class="more" aria-labelledby="more-h"><h2 class="sec-h" id="more-h">Keep <span class="o">reading</span></h2><div class="cards"><a class="card" href="/articles/canva-ai-is-dead/" data-cat="Design tools" data-q="canva ai is dead. long live cora canva paused its big ai launch, rebuilt it from scratch and came back with cora, one agent that builds whole projects inside canva. here is what it does, with screenshots from canva&#x27;s launch. design tools canva canva ai cora ai agents design tools"><span class="cv"><img src="/articles/canva-ai-is-dead/cora-page.jpg" alt="" loading="lazy" style="object-position:center top"></span><span class="tx">
   <h3>Canva AI is dead. Long live Cora</h3>
   <p>Canva paused its big AI launch, rebuilt it from scratch and came back with Cora, one agent that builds whole projects inside Canva. Here is what it does, with screenshots from Canva&#x27;s launch.</p>
   <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>4 min<span class="sr"> read</span></span></span>
-</span></a><a class="card" href="/articles/how-to-train-claude-on-your-design-system/"><span class="cv"><img src="/articles/how-to-train-claude-on-your-design-system/cover.jpg" alt="" loading="lazy"></span><span class="tx">
+</span></a><a class="card" href="/articles/how-to-train-claude-on-your-design-system/" data-cat="AI for designers" data-q="how to train claude on your design system (design.md isn&#x27;t enough) to teach claude your design system, split it in two: a design.md for the rules and a coded component library it pulls from. here&#x27;s my 4-step process. ai for designers claude design systems design.md claude code figma design tokens ai agents"><span class="cv"><img src="/articles/how-to-train-claude-on-your-design-system/cover.jpg" alt="" loading="lazy"></span><span class="tx">
   <h3>How to train Claude on your design system (DESIGN.md isn&#x27;t enough)</h3>
   <p>To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.</p>
   <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></span>
-</span></a><a class="card" href="/articles/claude-duet/"><span class="cv"><img src="/articles/claude-duet/cover.jpg" alt="" loading="lazy" style="object-position:left center"></span><span class="tx">
+</span></a><a class="card" href="/articles/claude-duet/" data-cat="AI for designers" data-q="claude duet: what it is and how designers can use it claude duet is a proactive agent that briefs you each morning, works in its own cloud browser and asks before it acts. who gets it and how i&#x27;d use it. ai for designers claude claude duet anthropic ai agents productivity design tools"><span class="cv"><img src="/articles/claude-duet/cover.jpg" alt="" loading="lazy" style="object-position:left center"></span><span class="tx">
   <h3>Claude Duet: what it is and how designers can use it</h3>
   <p>Claude Duet is a proactive agent that briefs you each morning, works in its own cloud browser and asks before it acts. Who gets it and how I&#x27;d use it.</p>
   <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></span>
