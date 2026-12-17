@@ -367,7 +367,7 @@ h1 .o,.sec-h .o{color:var(--orange)}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* footer: minimal, with the spider sitting on the call button */
 .foot{position:relative;overflow:hidden;margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
-.foot .dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%)}
+.foot .dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}   /* the edge fade is drawn into the dots (see the footer script) */
 .foot .wrap{position:relative}
 .foot .ask{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end}
 .foot .hand{font:400 24px/1 var(--hand);color:#FF9A5C;display:inline-block;transform:rotate(-3deg)}
@@ -449,24 +449,47 @@ h1 .o,.sec-h .o{color:var(--orange)}
   </div>
 </div></footer>
 <script>
-// footer: the same dot grid as the main page footer; the dots near your cursor glow and sink like a gravity well
+// footer: the same dot grid as the main page footer; the dots near your cursor glow and sink like a gravity well.
+// Speed (same as the main page): the grid is built once per size, each frame only repaints the square around the cursor
+// (and where it was last frame), the edge fade is worked into each dot's alpha instead of a CSS mask, and a resting
+// cursor repaints at about 30 fps. Nothing is drawn while idle.
 (function(){var foot=document.querySelector('.foot'),cv=foot&&foot.querySelector('.dots');if(!cv)return;
- var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,FW,FH,dpr,vx=-999,vy=-999,wx=-999,wy=-999,ws=0,t=0,lastT=0,raf=0;
- function size(){dpr=Math.min(devicePixelRatio||1,2);FW=foot.clientWidth;FH=foot.clientHeight;cv.width=FW*dpr;cv.height=FH*dpr;later()}
+ var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,FW,FH,dpr,vx=-999,vy=-999,wx=-999,wy=-999,ws=0,t=0,lastT=0,lastPaint=0,raf=0;
+ var GAP=26,BOX=304,COLS=0,ROWS=0,M=new Float32Array(0),BASE=[],lastBox=null,full=true;
+ function fade(x,y){var dx=(x-.5*FW)/(.7*FW),dy=(y-.42*FH)/(.75*FH),r=Math.hypot(dx,dy);return r<=.2?1:r>=.78?0:1-(r-.2)/.58}
+ function size(){dpr=Math.min(devicePixelRatio||1,2);FW=foot.clientWidth;FH=foot.clientHeight;cv.width=FW*dpr;cv.height=FH*dpr;
+  COLS=Math.ceil((FW-GAP/2)/GAP);ROWS=Math.ceil((FH-GAP/2)/GAP);M=new Float32Array(COLS*ROWS);BASE=[];
+  for(var j=0;j<ROWS;j++)for(var i=0;i<COLS;i++){var m=fade(GAP/2+i*GAP,GAP/2+j*GAP);M[j*COLS+i]=m;BASE[j*COLS+i]='rgba(255,255,255,'+(.08*m).toFixed(4)+')'}
+  full=true;lastBox=null;later()}
+ function paint(L,T,R,B){ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();ctx.clearRect(L,T,R-L,B-T);
+  var R2=2*95*95,still=reduce?0:1,live=ws>.01;
+  var i0=Math.max(0,Math.floor((L-GAP/2-3)/GAP)),i1=Math.min(COLS-1,Math.ceil((R-GAP/2+3)/GAP));
+  var j0=Math.max(0,Math.floor((T-GAP/2-3)/GAP)),j1=Math.min(ROWS-1,Math.ceil((B-GAP/2+3)/GAP));
+  for(var j=j0;j<=j1;j++)for(var i=i0;i<=i1;i++){var k=j*COLS+i,m=M[k];if(m<.004)continue;
+   var x=GAP/2+i*GAP,y=GAP/2+j*GAP,px=x,py=y,rad=1,col=BASE[k],dx=wx-x,dy=wy-y,d2=dx*dx+dy*dy;
+   if(live&&d2<90000){var f=Math.exp(-d2/R2)*ws,pull=f*.42*still,tw=f*(.45+.12*Math.sin(t*1.4))*still,c=Math.cos(tw),s=Math.sin(tw);
+    px=x+(dx*c-dy*s)*pull;py=y+(dx*s+dy*c)*pull;var rim=Math.min(1,f*(1-f)*4.2),sink=f*f;rad=(1+rim*.9)*(1-.6*sink);
+    var a=((.08+rim*.6)*(1-.75*sink)+.02)*m;col='rgba(255,'+Math.round(110+(1-rim)*90)+','+Math.round(35+(1-rim)*120)+','+a.toFixed(3)+')'}
+   ctx.beginPath();ctx.arc(px,py,rad,0,6.283);ctx.fillStyle=col;ctx.fill()}
+  ctx.restore()}
  function draw(now){raf=0;now=now||performance.now();var dt=Math.min(50,now-(lastT||now));lastT=now;t+=dt/1000;var on=vx>-900;
   if(on&&wx<-900){wx=vx;wy=vy}if(on){var e=1-Math.exp(-dt/70);wx+=(vx-wx)*e;wy+=(vy-wy)*e}
   ws+=((on?1:0)-ws)*(1-Math.exp(-dt/(on?220:380)));
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,FW,FH);var gap=26,R2=2*95*95,still=reduce?0:1;
-  for(var y=gap/2;y<FH;y+=gap)for(var x=gap/2;x<FW;x+=gap){var px=x,py=y,rad=1,col='rgba(255,255,255,.08)',dx=wx-x,dy=wy-y,d2=dx*dx+dy*dy;
-   if(ws>.01&&d2<90000){var f=Math.exp(-d2/R2)*ws,pull=f*.42*still,tw=f*(.45+.12*Math.sin(t*1.4))*still,c=Math.cos(tw),s=Math.sin(tw);
-    px=x+(dx*c-dy*s)*pull;py=y+(dx*s+dy*c)*pull;var rim=Math.min(1,f*(1-f)*4.2),sink=f*f;rad=(1+rim*.9)*(1-.6*sink);
-    var a=(.08+rim*.6)*(1-.75*sink)+.02;col='rgba(255,'+Math.round(110+(1-rim)*90)+','+Math.round(35+(1-rim)*120)+','+a.toFixed(3)+')'}
-   ctx.beginPath();ctx.arc(px,py,rad,0,6.283);ctx.fillStyle=col;ctx.fill()}
-  if(on?Math.hypot(vx-wx,vy-wy)>.3||ws<.99||!reduce:ws>.01)raf=requestAnimationFrame(draw)}
+  var settled=on&&Math.hypot(vx-wx,vy-wy)<=.3&&ws>=.99;
+  if(!full&&settled&&now-lastPaint<30){raf=requestAnimationFrame(draw);return}
+  lastPaint=now;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var box=ws>.01?[Math.floor(wx-BOX),Math.floor(wy-BOX),Math.ceil(wx+BOX),Math.ceil(wy+BOX)]:null;
+  if(full){paint(0,0,FW,FH);full=false}
+  else if(box||lastBox){var a=box||lastBox,b=lastBox||box;
+   paint(Math.max(0,Math.min(a[0],b[0])),Math.max(0,Math.min(a[1],b[1])),Math.min(FW,Math.max(a[2],b[2])),Math.min(FH,Math.max(a[3],b[3])))}
+  lastBox=box;
+  if(on?!settled||!reduce:ws>.01)raf=requestAnimationFrame(draw);
+  else if(lastBox)raf=requestAnimationFrame(draw)}
  function later(){if(!raf){lastT=0;raf=requestAnimationFrame(draw)}}
  foot.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;var r=foot.getBoundingClientRect();vx=e.clientX-r.left;vy=e.clientY-r.top;later()});
  foot.addEventListener('pointerleave',function(){vx=vy=-999;later()});
  addEventListener('resize',size);size();
+ if(window.ResizeObserver){var w0=FW,h0=FH;new ResizeObserver(function(){if(foot.clientWidth!==w0||foot.clientHeight!==h0){w0=foot.clientWidth;h0=foot.clientHeight;size()}}).observe(foot)}
 })();
 // nav: full width at the top, a floating pill once you scroll (same as the main page)
 (function(){var n=document.querySelector('.nav');function s(){n.classList.toggle('scrolled',scrollY>24)}addEventListener('scroll',s,{passive:true});s();})();
