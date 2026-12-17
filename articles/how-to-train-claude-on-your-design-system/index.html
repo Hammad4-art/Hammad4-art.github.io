@@ -168,7 +168,6 @@ main.wrap{padding-top:74px}
 
 /* article header */
 .crumbs{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin:34px 0 0}
-.crumbs .when{display:inline-flex;align-items:center;gap:14px}
 .crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
 .crumbs span{margin:0 6px;opacity:.6}
 .head{padding:22px 0 40px}
@@ -177,7 +176,10 @@ main.wrap{padding-top:74px}
 h1{font:600 clamp(34px,4.8vw,56px)/1.06 "Poppins",sans-serif;letter-spacing:-.035em;text-wrap:balance}
 h1 .o,.sec-h .o{color:var(--orange)}
 .dek{font-size:clamp(18px,2vw,20px);line-height:1.55;color:var(--body);margin-top:20px;max-width:640px}
-.byline{display:flex;align-items:center;gap:12px;margin-top:28px;font:500 15px/1.35 "Satoshi",sans-serif;color:var(--muted)}
+.byline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;font:500 15px/1.35 "Satoshi",sans-serif;color:var(--muted)}
+.byline .who{display:flex;align-items:center;gap:12px;min-width:0}
+.byline .when{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:14px;text-align:right;white-space:nowrap}
+.byline .when time{color:var(--ink)}
 .byline img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .byline b{color:var(--ink);font-weight:700;display:block}
 .cover img{width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 30px 50px -36px rgba(23,19,15,.55)}
@@ -270,7 +272,7 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:500 14px/1 "Satoshi",sans-serif;color:var(--body);background:var(--card);border:0;border-radius:999px;padding:10px 15px;box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
-.card .lab{align-self:flex-start;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-text);background:#FFF1E8;border-radius:999px;padding:7px 11px;margin-bottom:14px}
+.card .lab{align-self:flex-start;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-text);background:#FFF1E8;border-radius:8px;padding:7px 10px;margin-bottom:14px}
 .card.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:34px;border-radius:28px}
 .card.feat .cv{position:relative;aspect-ratio:16/10}
 .card.feat .cv img{position:absolute;inset:0}
@@ -301,7 +303,9 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .hero .dek{margin-top:16px}
 
 /* footer: minimal, with the spider sitting on the call button */
-.foot{margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
+.foot{position:relative;overflow:hidden;margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
+.foot .dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%)}
+.foot .wrap{position:relative}
 .foot .ask{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end}
 .foot .hand{font:400 24px/1 var(--hand);color:#FF9A5C;display:inline-block;transform:rotate(-3deg)}
 .foot h2{font:600 clamp(32px,4.6vw,52px)/1.04 "Poppins",sans-serif;letter-spacing:-.04em;color:#EFEAE5;margin-top:10px}
@@ -335,12 +339,12 @@ h1 .o,.sec-h .o{color:var(--orange)}
   <a class="go btn btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener">Book a call</a>
 </nav>
 <main id="main" class="wrap">
-  <div class="crumbs"><p><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p><p class="when"><time datetime="2026-12-17">17 Dec, 2026</time><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></p></div>
+  <div class="crumbs"><p><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p></div>
   <header class="head split">
     <div>
       <h1>How to train Claude on your design system (DESIGN.md isn&#x27;t enough)</h1>
       <p class="dek">To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.</p>
-      <div class="byline"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer</span></div>
+      <div class="byline"><div class="who"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer</span></div><p class="when"><time datetime="2026-12-17">17 Dec, 2026</time><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></p></div>
     </div>
     <figure class="cover"><img src="cover.jpg" alt="DESIGN.md isn&#x27;t enough: a robot holding a DESIGN.md page, buried in Lego bricks, next to Hammad with his arms crossed" width="960" height="1200" fetchpriority="high"></figure>
   </header>
@@ -474,7 +478,7 @@ Add this component to our component library.
   <span class="meta"><span>17 Dec, 2026</span><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>4 min<span class="sr"> read</span></span></span>
 </span></a></div></section>
 </main>
-<footer class="foot"><div class="wrap">
+<footer class="foot"><canvas class="dots" aria-hidden="true"></canvas><div class="wrap">
   <div class="ask">
     <div><span class="hand">stuck on something?</span>
       <h2>Want a second<br><span class="o">pair of eyes?</span></h2>
@@ -490,6 +494,25 @@ Add this component to our component library.
   </div>
 </div></footer>
 <script>
+// footer: the same dot grid as the main page footer; the dots near your cursor glow and sink like a gravity well
+(function(){var foot=document.querySelector('.foot'),cv=foot&&foot.querySelector('.dots');if(!cv)return;
+ var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,FW,FH,dpr,vx=-999,vy=-999,wx=-999,wy=-999,ws=0,t=0,lastT=0,raf=0;
+ function size(){dpr=Math.min(devicePixelRatio||1,2);FW=foot.clientWidth;FH=foot.clientHeight;cv.width=FW*dpr;cv.height=FH*dpr;later()}
+ function draw(now){raf=0;now=now||performance.now();var dt=Math.min(50,now-(lastT||now));lastT=now;t+=dt/1000;var on=vx>-900;
+  if(on&&wx<-900){wx=vx;wy=vy}if(on){var e=1-Math.exp(-dt/70);wx+=(vx-wx)*e;wy+=(vy-wy)*e}
+  ws+=((on?1:0)-ws)*(1-Math.exp(-dt/(on?220:380)));
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,FW,FH);var gap=26,R2=2*95*95,still=reduce?0:1;
+  for(var y=gap/2;y<FH;y+=gap)for(var x=gap/2;x<FW;x+=gap){var px=x,py=y,rad=1,col='rgba(255,255,255,.08)',dx=wx-x,dy=wy-y,d2=dx*dx+dy*dy;
+   if(ws>.01&&d2<90000){var f=Math.exp(-d2/R2)*ws,pull=f*.42*still,tw=f*(.45+.12*Math.sin(t*1.4))*still,c=Math.cos(tw),s=Math.sin(tw);
+    px=x+(dx*c-dy*s)*pull;py=y+(dx*s+dy*c)*pull;var rim=Math.min(1,f*(1-f)*4.2),sink=f*f;rad=(1+rim*.9)*(1-.6*sink);
+    var a=(.08+rim*.6)*(1-.75*sink)+.02;col='rgba(255,'+Math.round(110+(1-rim)*90)+','+Math.round(35+(1-rim)*120)+','+a.toFixed(3)+')'}
+   ctx.beginPath();ctx.arc(px,py,rad,0,6.283);ctx.fillStyle=col;ctx.fill()}
+  if(on?Math.hypot(vx-wx,vy-wy)>.3||ws<.99||!reduce:ws>.01)raf=requestAnimationFrame(draw)}
+ function later(){if(!raf){lastT=0;raf=requestAnimationFrame(draw)}}
+ foot.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;var r=foot.getBoundingClientRect();vx=e.clientX-r.left;vy=e.clientY-r.top;later()});
+ foot.addEventListener('pointerleave',function(){vx=vy=-999;later()});
+ addEventListener('resize',size);size();
+})();
 // nav: full width at the top, a floating pill once you scroll (same as the main page)
 (function(){var n=document.querySelector('.nav');function s(){n.classList.toggle('scrolled',scrollY>24)}addEventListener('scroll',s,{passive:true});s();})();
 // the spider sits on the call button. Legs: the same lazy swing as the phone version of the main page.
