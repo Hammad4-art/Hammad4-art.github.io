@@ -10,6 +10,12 @@ Hammad works remotely with US companies and is based in Islamabad, Pakistan. His
 - [AI Short Film Playbook (PDF)](https://studiohammad.com/resources/files/AI-Short-Film-Playbook_Hammad-Mahmood.pdf): how a 54-second film trailer was made with AI, with prompts, mistakes and ways to spend fewer credits.
 - Figma plugins (free, on the toolkit page): Component Audit (grades a component against a Definition of Done), Component Spec Sheet (variants, states, anatomy, tokens and dimensions) and JSON Extractor (turns a component set into JSON for AI coding tools).
 
+## Articles
+- [All articles](https://studiohammad.com/articles/): practical design articles by Hammad, newest first.
+- [What's new in Nano Banana 3, and how designers can use it](https://studiohammad.com/articles/whats-new-in-nano-banana-3/): Nano Banana 3 splits images into layers, recolours with hex codes and outputs SVG. What's new, where to use it, and my real test as a product designer.
+- [How to train Claude on your design system (DESIGN.md isn't enough)](https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/): To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here's my 4-step process.
+- [Canva AI is dead. Long live Cora](https://studiohammad.com/articles/canva-ai-is-dead/): Canva paused its big AI launch, rebuilt it from scratch and came back with Cora, one agent that builds whole projects inside Canva. Here is what it does, with screenshots from Canva's launch.
+
 ## Work with Hammad
 - [Book a 15-minute call](https://cal.com/hammad-mahmood/15min): portfolio review, product UX audit or 1:1 design mentoring.
 

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to train Claude on your design system (DESIGN.md isn&#x27;t enough) · Hammad Mahmood</title>
+<meta name="description" content="To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.">
+<link rel="canonical" href="https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Hammad Mahmood">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="icon" href="/resources/assets/hammad.jpg">
+<link rel="apple-touch-icon" href="/resources/assets/hammad.jpg">
+<link rel="alternate" type="application/rss+xml" title="Studio Hammad articles" href="https://studiohammad.com/articles/feed.xml">
+<link rel="alternate" type="text/plain" title="LLM summary" href="https://studiohammad.com/llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Studio Hammad">
+<meta property="og:url" content="https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/">
+<meta property="og:title" content="How to train Claude on your design system (DESIGN.md isn&#x27;t enough) · Hammad Mahmood">
+<meta property="og:description" content="To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.">
+<meta property="og:image" content="https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to train Claude on your design system (DESIGN.md isn&#x27;t enough) · Hammad Mahmood">
+<meta name="twitter:description" content="To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.">
+<meta name="twitter:image" content="https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/og.png">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:author" content="Hammad Mahmood">
+<meta property="article:section" content="AI for designers">
+<meta property="article:tag" content="Claude">
+<meta property="article:tag" content="design systems">
+<meta property="article:tag" content="DESIGN.md">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Figma">
+<meta property="article:tag" content="design tokens">
+<meta property="article:tag" content="AI agents">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/#article",
+   "headline": "How to train Claude on your design system (DESIGN.md isn't enough)",
+   "description": "To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here's my 4-step process.",
+   "datePublished": "2026-12-17",
+   "dateModified": "2026-12-17",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://studiohammad.com/#hammad"
+   },
+   "publisher": {
+    "@id": "https://studiohammad.com/#hammad"
+   },
+   "mainEntityOfPage": "https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/",
+   "url": "https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/",
+   "image": "https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/og.png",
+   "articleSection": "AI for designers",
+   "keywords": "Claude, design systems, DESIGN.md, Claude Code, Figma, design tokens, AI agents",
+   "wordCount": 1389
+  },
+  {
+   "@type": "Person",
+   "@id": "https://studiohammad.com/#hammad",
+   "name": "Hammad Mahmood",
+   "url": "https://studiohammad.com/resources/",
+   "image": "https://studiohammad.com/resources/assets/hammad-badge-laptop.jpg",
+   "jobTitle": "Senior Product Designer",
+   "description": "Senior UI/UX product designer with 6+ years in enterprise and B2B software, fintech and e-commerce. Works remotely with US companies.",
+   "homeLocation": {
+    "@type": "Place",
+    "name": "Islamabad, Pakistan"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Air University, Islamabad"
+   },
+   "knowsAbout": [
+    "Product design",
+    "UX design",
+    "Design systems",
+    "Figma plugins",
+    "Fintech UX",
+    "E-commerce UX",
+    "AI in design"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/hammad-mahmood/",
+    "https://www.instagram.com/hammad.dezign/",
+    "https://dribbble.com/Hammad_Mahmood_"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Studio Hammad",
+     "item": "https://studiohammad.com/resources/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://studiohammad.com/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to train Claude on your design system (DESIGN.md isn't enough)",
+     "item": "https://studiohammad.com/articles/how-to-train-claude-on-your-design-system/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;800&family=Indie+Flower&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F7F7;--card:#FFFFFF;--soft:#EFEDEA;--ink:#17130F;--body:#4B4B4B;--muted:#77716B;--orange:#FE5900;--orange-text:#C24400;--line:#E6E2DE;--red:#D42A1E;--hand:"Indie Flower",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.7 "Satoshi",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .24 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;z-index:99}
+.skip:focus{left:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+main.wrap{padding-top:74px}
+
+/* nav: the same as the main page. Full width at the top, a floating pill once you scroll */
+.nav{position:fixed;top:0;left:50%;z-index:50;width:100%;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
+ padding:16px max(22px,calc((100% - 1236px) / 2));border-radius:0;background:rgba(247,247,247,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ box-shadow:inset 0 -1px 0 rgba(23,19,15,.07);
+ transition:width .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),padding .55s cubic-bezier(.2,.8,.2,1),border-radius .55s ease,box-shadow .4s ease}
+.nav.scrolled{top:14px;width:min(1000px,calc(100% - 24px));padding:8px 8px 8px 10px;border-radius:20px;box-shadow:0 0 0 1px rgba(23,19,15,.08),0 12px 30px -18px rgba(23,19,15,.35)}
+.brand{justify-self:start;display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px/1 "Poppins",sans-serif;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.brand i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-left:2px;vertical-align:1px}
+.nav .links{display:flex;gap:6px;justify-self:center}
+.nav .links a{font:500 15.5px/1 "Satoshi",sans-serif;text-decoration:none;padding:11px 16px;color:var(--body);border-radius:12px}
+.nav .links a:hover,.nav .links a[aria-current]{color:var(--ink);background:rgba(23,19,15,.05)}
+.nav .go{justify-self:end;white-space:nowrap}
+@media (max-width:900px){.nav .links{display:none}.nav{grid-template-columns:1fr auto;padding:12px 16px}.nav.scrolled{top:10px;padding:7px 7px 7px 9px}}
+
+/* buttons: the same as the main page */
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:15px;font:700 15.5px/1 "Satoshi",sans-serif;text-decoration:none;border:0;cursor:pointer;
+ color:#fff;background:linear-gradient(180deg,#0A0807 0%,#1D1A17 60%,#2C2825 100%);isolation:isolate;overflow:hidden;
+ box-shadow:0 0 0 2px #E4E1DD,0 10px 20px -12px rgba(23,19,15,.55),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.5);
+ transition:box-shadow .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#FF6E1F,#E85300);clip-path:inset(0 100% 0 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.btn:hover::before,.btn:focus-visible::before{clip-path:inset(0 0 0 0)}
+.btn:hover{transform:translateY(-1.5px);box-shadow:0 0 0 2px #E4E1DD,0 14px 22px -12px rgba(23,19,15,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn svg{position:relative;width:17px;height:17px}
+.btn.light{color:var(--ink);background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EE 100%);box-shadow:0 0 0 2px #E4E1DD,0 8px 18px -12px rgba(23,19,15,.35),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(23,19,15,.07)}
+.btn.light::before{display:none}
+.btn.light:hover{box-shadow:0 0 0 2px #D6D1CB,0 10px 22px -12px rgba(23,19,15,.4),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(23,19,15,.07)}
+.btn-sm{padding:11px 16px;font-size:14.5px;border-radius:13px}
+
+/* article header */
+.crumbs{font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin:34px 0 0}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs span{margin:0 6px;opacity:.6}
+.head{padding:22px 0 40px}
+.head.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:56px;align-items:center}
+@media (max-width:860px){.head.split{grid-template-columns:minmax(0,1fr);gap:30px}.head.split .cover{max-width:420px}}
+h1{font:600 clamp(34px,4.8vw,56px)/1.06 "Poppins",sans-serif;letter-spacing:-.035em;text-wrap:balance}
+h1 .o,.sec-h .o{color:var(--orange)}
+.dek{font-size:clamp(18px,2vw,20px);line-height:1.55;color:var(--body);margin-top:20px;max-width:640px}
+.byline{display:flex;align-items:center;gap:12px;margin-top:28px;font:500 15px/1.35 "Satoshi",sans-serif;color:var(--muted)}
+.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.byline b{color:var(--ink);font-weight:700;display:block}
+.cover img{width:100%;height:auto;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 30px 50px -36px rgba(23,19,15,.55)}
+.cover figcaption{font:500 14px/1.5 "Satoshi",sans-serif;color:var(--muted);margin-top:10px}
+.cover-wide{margin:0 0 44px}
+.layout{display:grid;grid-template-columns:minmax(0,700px) 1fr;gap:64px;align-items:start;border-top:1px solid var(--line);padding-top:40px}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.side{position:sticky;top:100px;font:500 14.5px/1.4 "Satoshi",sans-serif}
+.side p{font:600 12px/1 "Poppins",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.side ol{list-style:none;border-left:2px solid var(--line)}
+.side li a{display:block;padding:7px 0 7px 16px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;color:var(--muted)}
+.side li a:hover{color:var(--ink);border-left-color:var(--ink)}
+.side .side-cta{margin-top:28px;padding:18px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.side .side-cta b{display:block;font:600 16px/1.3 "Poppins",sans-serif;margin-bottom:6px}
+.side .side-cta span{color:var(--muted);display:block;margin-bottom:14px}
+
+/* article body */
+.prose>*+*{margin-top:22px}
+.prose h2{font:600 clamp(26px,3.2vw,32px)/1.15 "Poppins",sans-serif;letter-spacing:-.025em;margin-top:56px}
+.prose h3{font:600 21px/1.3 "Poppins",sans-serif;letter-spacing:-.01em;margin-top:38px}
+.prose h4{font:700 18px/1.4 "Satoshi",sans-serif;margin-top:28px}
+.prose h2+*,.prose h3+*,.prose h4+*{margin-top:14px}
+.prose p,.prose li{color:var(--body)}
+.prose strong{color:var(--ink);font-weight:700}
+.prose a{color:var(--ink);text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.prose a:hover{color:var(--orange-text)}
+.prose ul,.prose ol{padding-left:24px}
+.prose li+li{margin-top:8px}
+.prose blockquote{padding:4px 0 4px 24px;border-left:4px solid var(--ink);font:600 clamp(21px,2.4vw,25px)/1.4 "Poppins",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.prose blockquote p{color:inherit}
+.prose code{font:500 .86em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:6px;color:var(--ink)}
+.prose .code{position:relative;background:#17130F;border-radius:18px;overflow:hidden}
+.prose .code pre{overflow-x:auto;padding:22px;font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#F3EDE6}
+.prose .code code{background:none;padding:0;color:inherit;font:inherit}
+.prose .code-lang{position:absolute;top:10px;right:14px;font:600 11px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#A39C95}
+.prose .table{overflow-x:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line);background:var(--card)}
+.prose table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.prose th{font:600 13px/1.3 "Poppins",sans-serif;color:var(--ink);text-align:left;background:var(--soft)}
+.prose th,.prose td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose tr:last-child td{border-bottom:0}
+.prose hr{border:0;height:1px;background:var(--line);margin:44px 0}
+.prose .short{padding:20px 22px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.prose .box{padding:20px 22px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.prose .box>*+*{margin-top:10px}
+.prose .box-title{font:600 16px/1.3 "Poppins",sans-serif;color:var(--ink)}
+.prose figure img{width:100%;height:auto;border-radius:20px;box-shadow:0 0 0 1px var(--line)}
+.prose figure.tall{max-width:340px}
+.prose figcaption{font:500 14px/1.5 "Satoshi",sans-serif;color:var(--muted);margin-top:10px}
+.prose figcaption a{color:inherit}
+.prose .hot{margin-top:56px}
+.prose .hot>*+*{margin-top:22px}
+.prose .hot h2{margin-top:0;color:var(--red)}
+.prose .hot h2::before{content:"\1F525\00A0"}
+.prose .hot figure{max-width:420px}
+.updated{font:500 14px/1.4 "Satoshi",sans-serif;color:var(--muted);margin-top:44px}
+
+/* author */
+.prose a.btn{color:#fff;text-decoration:none}.prose a.btn.light{color:var(--ink)}
+.prose .author h2{margin-top:0}
+.author{margin:56px 0 0;padding:26px;border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 24px 40px -32px rgba(23,19,15,.4);display:grid;grid-template-columns:auto 1fr;gap:20px}
+.author img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.author h2{font:600 21px/1.25 "Poppins",sans-serif;letter-spacing:-.015em}
+.author p{color:var(--body);font-size:16.5px;line-height:1.6;margin-top:8px}
+.author .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+@media (max-width:560px){.author{grid-template-columns:1fr}}
+
+/* lists of articles */
+.more{margin:80px 0 0;padding-top:40px;border-top:1px solid var(--line)}
+.sec-h{font:600 clamp(30px,4.4vw,48px)/1.06 "Poppins",sans-serif;letter-spacing:-.035em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:28px}
+.card{display:flex;flex-direction:column;border-radius:26px;background:var(--card);box-shadow:0 0 0 1px var(--line);text-decoration:none;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #DCD6D0,0 22px 36px -26px rgba(23,19,15,.45)}
+.card .cv{display:block;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.card .cv img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cv img{transform:scale(1.03)}
+.card .tx{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.card h3{font:600 20px/1.28 "Poppins",sans-serif;letter-spacing:-.02em}
+.card p{color:var(--body);font-size:15.5px;line-height:1.55;margin-top:8px}
+.card .meta{margin-top:auto;padding-top:16px;font:500 14px/1 "Satoshi",sans-serif;color:var(--muted)}
+.hero{padding:44px 0 6px;max-width:760px}
+.hero .dek{margin-top:16px}
+
+/* footer: minimal, with the spider sitting on the call button */
+.foot{margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
+.foot .ask{display:grid;grid-template-columns:1fr auto;gap:28px 40px;align-items:end}
+.foot .hand{font:400 24px/1 var(--hand);color:#FF9A5C;display:inline-block;transform:rotate(-3deg)}
+.foot h2{font:600 clamp(32px,4.6vw,52px)/1.04 "Poppins",sans-serif;letter-spacing:-.04em;color:#EFEAE5;margin-top:10px}
+.foot h2 .o{color:var(--orange)}
+.foot .ask p{color:#B4ADA6;margin-top:12px;max-width:520px;font-size:17px}
+.cta-wrap{position:relative;display:inline-flex;padding-top:104px}
+.book-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;padding:9px 24px 9px 9px;border-radius:18px;text-decoration:none;
+ font:700 17px/1 "Satoshi",sans-serif;color:#151210;background:linear-gradient(180deg,#F8F4EF,#F1EAE3);
+ box-shadow:0 0 0 1px rgba(255,170,120,.55),0 10px 30px -10px rgba(254,89,0,.5);transition:box-shadow .3s ease}
+.book-btn:hover{box-shadow:0 0 0 1px rgba(255,150,90,.85),0 12px 36px -8px rgba(254,89,0,.65)}
+.book-btn img{width:44px;height:44px;border-radius:12px;object-fit:cover;transform:rotate(-7deg);box-shadow:0 4px 10px -4px rgba(23,19,15,.45);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.book-btn:hover img{transform:rotate(4deg) scale(1.04)}
+.book-btn svg{width:19px;height:19px;margin-left:4px}
+.sp{position:absolute;z-index:2;right:34px;bottom:calc(62px - 25px);width:84px;height:126px;pointer-events:none}
+.sp i{position:absolute;inset:0;background:url(/resources/lab/idle.webp) 0 0/84px 126px no-repeat}
+.sp .sp-body{clip-path:inset(74px 0 21px 0)}
+.sp .sp-head{clip-path:inset(0 0 46px 0);transform-origin:42px 76px;z-index:2}
+.sp .sp-leg{clip-path:inset(104px 42px 0 0);transform-origin:31.5px 105px}
+.sp .sp-leg.r{clip-path:inset(104px 0 0 42px);transform-origin:52.5px 105px}
+.foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:#A9A097}
+.foot .bottom>div{display:flex;flex-wrap:wrap;gap:8px 18px;min-width:0}.foot .bottom a{text-decoration:none}.foot .bottom a:hover{color:#fff}
+@media (max-width:760px){.foot .ask{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<nav class="nav" aria-label="Site">
+  <a class="brand" href="/resources/" aria-label="Hammad Mahmood, home"><img src="/resources/assets/hammad.jpg" alt="" width="34" height="34"><span>HM<i></i></span></a>
+  <div class="links"><a href="/resources/#playbooks">Playbooks</a><a href="/resources/#plugins">Plugins</a><a href="/articles/" aria-current="page">Articles</a><a href="/resources/#about">About</a></div>
+  <a class="go btn btn-sm" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener">Book a call</a>
+</nav>
+<main id="main" class="wrap">
+  <p class="crumbs"><a href="/resources/">Studio Hammad</a><span>/</span><a href="/articles/">Articles</a></p>
+  <header class="head split">
+    <div>
+      <h1>How to train Claude on your design system (DESIGN.md isn&#x27;t enough)</h1>
+      <p class="dek">To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.</p>
+      <div class="byline"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer &middot; <time datetime="2026-12-17">17 December 2026</time> &middot; 6 min read</span></div>
+    </div>
+    <figure class="cover"><img src="cover.jpg" alt="DESIGN.md isn&#x27;t enough: a robot holding a DESIGN.md page, buried in Lego bricks, next to Hammad with his arms crossed" width="960" height="1200" fetchpriority="high"></figure>
+  </header>
+  
+  <div class="layout">
+    <article class="prose">
+<p class="short"><strong>Short answer:</strong> you don't train Claude on your design system with one big file. You give it two things. A DESIGN.md with the rules (voice, brand, colours to use and never use), and a real, coded component library it pulls from instead of rebuilding. Clean up your tokens first, then move components over one at a time, and have a designer check each one.</p>
+<p>Everyone's feeding AI one DESIGN.md file right now. Put your guidelines and tokens in one place, point Claude at it, and you get on-brand screens. It works.</p>
+<p>But only until your system gets big.</p>
+<p>I've moved 3 enormous design systems into Claude for clients. The file was the small part. The real work was getting every component out of Figma and into a proper, coded library that any agent can pull from. This is how I do it, step by step.</p>
+<h2 id="where-design-md-works-and-where-it-stops">Where DESIGN.md works, and where it stops</h2>
+<p><a href="https://www.linkedin.com/posts/adhamdannaway_its-finally-done-i-turned-my-ui-design-activity-7531001579290898432-OGu4" target="_blank" rel="noopener">Adham Dannaway's post</a> on this blew up, and he's right. A DESIGN.md is a plain Markdown file that holds your design guidelines and tokens. You point an AI agent at it, and the screens it makes follow your brand.</p>
+<p>For a small product with a handful of components, that's honestly enough. The trouble starts when the system grows.</p>
+<h2 id="now-try-describing-this-in-words">Now try describing this in words</h2>
+<p>Here's one real component from a client system: an input field. Look at its properties.</p>
+<div class="table"><table><thead><tr><th>Property</th><th>Values</th><th>Count</th></tr></thead><tbody><tr><td>Type</td><td>Bordered, Underline, Light</td><td>3</td></tr><tr><td>State</td><td>Default, Hover, Filled, Focus, Focus-Filled, Invalid, Success, Disabled</td><td>8</td></tr><tr><td>Size</td><td>Default, Large, Small</td><td>3</td></tr><tr><td>Shape</td><td>None, Rounded, Pilled</td><td>3</td></tr></tbody></table></div>
+<p>That's 120 variants in the file, out of 216 possible combinations. For one input field.</p>
+<p>Describe that in words, and watch every agent rebuild it in its own way. That's how things start to drift.</p>
+<aside class="box box-note"><p class="box-title">Why not just connect Figma?</p><p>You can give Claude the whole Figma file, or connect the Figma MCP and ask it to read everything. On a big system that eats a lot of tokens, and it still has to rebuild each component every single time.</p></aside>
+<h2 id="so-i-split-it-in-two">So I split it in two</h2>
+<p>Rules and components are two different things. They shouldn't live in the same place.</p>
+<ul><li><strong>DESIGN.md</strong> holds your voice, brand guidelines, colours to use, colours to never use, and the rules nobody breaks.</li><li><strong>A component library</strong> holds real, coded components. Built once. Your source of truth. Every agent pulls from it.</li></ul>
+<blockquote><p>Rules in one file. Components in one source of truth.</p></blockquote>
+<p>Why this works better:</p>
+<ul><li><strong>Consistent results.</strong> An agent that pulls a finished component can't drift from it.</li><li><strong>One place.</strong> Your design system and your dev library become the same thing.</li><li><strong>Works with any agent.</strong> It's code, so Claude Code, Figma Make or ChatGPT can all use it.</li><li><strong>Slow once.</strong> The setup takes time the first time. After that, everything pulls from it.</li></ul>
+<h3 id="what-goes-in-design-md-and-what-never-does">What goes in DESIGN.md, and what never does</h3>
+<p>DESIGN.md is still useful. It just gets a smaller job: the guidelines and the base rules of your brand.</p>
+<p>It holds your voice, your brand guidelines, colours to use, colours to never use, and the rules nobody breaks. It never holds component specs, variant lists, the spacing of every state, or anything an agent would have to rebuild from a description.</p>
+<div class="code"><span class="code-lang">markdown</span><pre><code class="lang-markdown"># DESIGN.md
+
+## Voice
+How we sound. What we never say.
+
+## Brand guidelines
+The look and feel, in plain words.
+
+## Colour
+Use: ...
+Never use: ...
+
+## Rules nobody breaks
+1. Components come from the library. Never rebuild one.
+2. ...</code></pre></div>
+<h2 id="step-1-fix-your-tokens-first">Step 1: fix your tokens first</h2>
+<p>Skip this and none of it works. Before a single component moves, clean up your token architecture and your variable names. On every one of those 3 systems, this came first.</p>
+<ol><li><strong>Primitives:</strong> every raw value, named once. <code>blue-600</code></li><li><strong>Semantics:</strong> what that value is for. <code>color-action-primary</code></li><li><strong>Component tokens:</strong> where the component uses it. <code>button-bg-default</code></li></ol>
+<p>So the chain an agent reads looks like this: <code>button-bg-default</code> → <code>color-action-primary</code> → <code>blue-600</code>.</p>
+<p>Why it matters: the agent builds each component from these names. If a value is hard-coded, or a name doesn't say what it's for, that mess gets built straight into your library. It's slow once. Then every agent pulls from the same source.</p>
+<h2 id="step-2-extract-each-component-into-a-json-sheet">Step 2: extract each component into a JSON sheet</h2>
+<p>Select one component in Figma and run my plugin. It reads everything the component has: properties, layout, spacing, tokens and variables. Out comes one JSON sheet, a handoff sheet for Claude.</p>
+<figure class="tall"><img src="json-extractor-panel.jpg" alt="The Component JSON Extractor plugin panel in Figma: Input selected, 120 variants, 96 missing variant combinations, 0 hard-coded values" loading="lazy" width="771" height="1200"><figcaption>My Component JSON Extractor plugin on a real input field: 120 variants, 96 missing combinations, zero hard-coded values.</figcaption></figure>
+<p>It even flags missing variants and hard-coded values, so you find the gaps in your system before the agent does. Here's a shortened sheet for that input field:</p>
+<div class="code"><span class="code-lang">json</span><pre><code class="lang-json">{
+  &quot;component&quot;: {
+    &quot;name&quot;: &quot;Input&quot;,
+    &quot;kind&quot;: &quot;component set&quot;,
+    &quot;properties&quot;: [
+      { &quot;name&quot;: &quot;Type&quot;,  &quot;values&quot;: [&quot;Bordered&quot;, &quot;Underline&quot;, &quot;Light&quot;] },
+      { &quot;name&quot;: &quot;State&quot;, &quot;values&quot;: [&quot;Default&quot;, &quot;Hover&quot;, &quot;Filled&quot;, &quot;...&quot;] },
+      { &quot;name&quot;: &quot;Size&quot;,  &quot;values&quot;: [&quot;Default&quot;, &quot;Large&quot;, &quot;Small&quot;] },
+      { &quot;name&quot;: &quot;Shape&quot;, &quot;values&quot;: [&quot;None&quot;, &quot;Rounded&quot;, &quot;Pilled&quot;] }
+    ],
+    &quot;variantCount&quot;: 120
+  },
+  &quot;coverage&quot;: { &quot;expected&quot;: 216, &quot;existing&quot;: 120, &quot;missingCount&quot;: 96 },
+  &quot;tokenCoverage&quot;: {
+    &quot;colors&quot;:  { &quot;token&quot;: 327, &quot;hardcoded&quot;: 0 },
+    &quot;spacing&quot;: { &quot;token&quot;: 720, &quot;hardcoded&quot;: 0 },
+    &quot;radius&quot;:  { &quot;token&quot;: 96,  &quot;hardcoded&quot;: 0 }
+  }
+}</code></pre></div>
+<p><code>coverage</code> tells you which variant combinations don't exist yet. <code>tokenCoverage</code> counts values tied to a token against hard-coded ones. You want the hard-coded numbers at zero.</p>
+<p>The plugin is free. It's the Component JSON Extractor in my <a href="/resources/">free design toolkit</a>, no email needed.</p>
+<h2 id="step-3-feed-the-sheet-and-the-frame-to-claude">Step 3: feed the sheet and the frame to Claude</h2>
+<p>Give Claude two things: the JSON sheet, and the Figma frame for that component (as an image or a link). Then ask it to add the component to your library. Claude builds it into the library. Once.</p>
+<p>Here's a prompt to start from:</p>
+<div class="code"><span class="code-lang">text</span><pre><code class="lang-text">Here is the handoff sheet (JSON) for our Input component,
+and its Figma frame for reference.
+Add this component to our component library.
+- Build every variant listed in the sheet.
+- Use the tokens named in the sheet. No hard-coded values.
+- Match the Figma frame.
+- If anything in the sheet is unclear, ask me before you build.</code></pre></div>
+<aside class="box box-tip"><p class="box-title">One at a time</p><p>Don't hand over ten components in one go. One sheet, one frame, one component. It keeps every build easy to check.</p></aside>
+<h2 id="step-4-a-designer-validates-then-the-next-one">Step 4: a designer validates, then the next one</h2>
+<p>Nothing goes into the library until a designer has validated it. That's the part you never hand over. What I check:</p>
+<ul><li>Every variant in the sheet exists in the build.</li><li>It matches the Figma frame, side by side.</li><li>Every state behaves: hover, focus, invalid, disabled.</li><li>Values come from tokens, not typed-in numbers.</li></ul>
+<p>Then the loop starts again: select a component, export the sheet, fix what it flags, feed it to Claude, validate. Next component.</p>
+<h2 id="and-then-the-handoff-just-disappears">And then the handoff just disappears</h2>
+<p>Once every component lives in the library, the library <em>is</em> the dev library. Share the link with your developers and give it to whatever agent you work with. Claude Code, Figma Make, ChatGPT: nobody codes a component again. They pull from it. They plug and play. Crazy how much time that saves.</p>
+<blockquote><p>Nothing gets described. Everything gets pulled.</p></blockquote>
+<p>Need a new component? Add it directly in Claude. Claude creates it, a designer validates it, and it's already in your dev library. No design-to-dev step in between.</p>
+<h2 id="no-design-system-yet">No design system yet?</h2>
+<p>Then you're creating one, and this is where DESIGN.md comes in first.</p>
+<ol><li><strong>Write DESIGN.md.</strong> Your brand language, your guidelines, your base rules. This is what Claude designs from.</li><li><strong>Set up the three tiers.</strong> Primitives, semantics, component tokens. Clean names from day one.</li><li><strong>Build components in Claude.</strong> One at a time, straight into the library.</li><li><strong>Validate each one.</strong> Same rule as before. A designer signs off.</li></ol>
+<p>With an existing system you move components out of Figma. With a new one you build them in the library from the start.</p>
+<section class="hot">
+<h2 id="my-hot-take-design-system-jobs-go-first">My hot take: design system jobs go first</h2>
+<p>A design system is all about creating the foundational rules, then building on top of them. If your job is following rules, an agent follows them to the dot, better than any human ever could. People who truly know systems will ship them faster than ever, with a much smaller team.</p>
+<figure><img src="autopilot.jpg" alt="Hammad cheering from the back seat of an orange plane above the clouds while a white robot flies it" loading="lazy" width="1800" height="1195"><figcaption>Autopilot flies the route perfectly. You still decide where to go.</figcaption></figure>
+<p>Think of autopilot. It flies the route perfectly. It will never invent a new trick, or decide how to take on a storm. That's when the pilot takes the controls.</p>
+<p>Creatives break the rules, and that's where new things come from. If you're somebody who loves to follow rules, be ready, because AI is coming for you.</p>
+<p>Think I'm wrong? Tell me on <a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener">LinkedIn</a>. And if you want the whole process as a PDF with the plugin, grab the Design System Playbook from my <a href="/resources/">free toolkit</a>.</p>
+</section>
+
+      <section class="author" aria-labelledby="about-h">
+        <img src="/resources/assets/hammad.jpg" alt="Hammad Mahmood" width="76" height="76">
+        <div>
+          <h2 id="about-h">Written by Hammad Mahmood</h2>
+          <p>Senior product designer with 6+ years in enterprise, fintech and e-commerce. I build design systems, Figma plugins and AI workflows, and I share the ones that work for free.</p>
+          <div class="row"><a class="btn" href="/resources/">Get my free design toolkit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn light" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener">Book a 15-min call</a></div>
+        </div>
+      </section>
+    </article>
+    <aside class="side" aria-label="On this page">
+      <p>In this article</p><ol><li><a href="#where-design-md-works-and-where-it-stops">Where DESIGN.md works, and where it stops</a></li><li><a href="#now-try-describing-this-in-words">Now try describing this in words</a></li><li><a href="#so-i-split-it-in-two">So I split it in two</a></li><li><a href="#step-1-fix-your-tokens-first">Step 1: fix your tokens first</a></li><li><a href="#step-2-extract-each-component-into-a-json-sheet">Step 2: extract each component into a JSON sheet</a></li><li><a href="#step-3-feed-the-sheet-and-the-frame-to-claude">Step 3: feed the sheet and the frame to Claude</a></li><li><a href="#step-4-a-designer-validates-then-the-next-one">Step 4: a designer validates, then the next one</a></li><li><a href="#and-then-the-handoff-just-disappears">And then the handoff just disappears</a></li><li><a href="#no-design-system-yet">No design system yet?</a></li><li><a href="#my-hot-take-design-system-jobs-go-first">My hot take: design system jobs go first</a></li></ol>
+      <div class="side-cta"><b>Free design toolkit</b><span>Playbooks, Figma plugins and AI workflows from real client work. No email needed.</span><a class="btn" href="/resources/">Take a look <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </aside>
+  </div>
+  <section class="more" aria-labelledby="more-h"><h2 class="sec-h" id="more-h">Keep <span class="o">reading</span></h2><div class="cards"><a class="card" href="/articles/whats-new-in-nano-banana-3/"><span class="cv"><img src="/articles/whats-new-in-nano-banana-3/cover.jpg" alt="" loading="lazy"></span><span class="tx">
+  <h3>What&#x27;s new in Nano Banana 3, and how designers can use it</h3>
+  <p>Nano Banana 3 splits images into layers, recolours with hex codes and outputs SVG. What&#x27;s new, where to use it, and my real test as a product designer.</p>
+  <span class="meta">17 December 2026 &middot; 4 min read</span>
+</span></a><a class="card" href="/articles/canva-ai-is-dead/"><span class="cv"><img src="/articles/canva-ai-is-dead/cora-page.jpg" alt="" loading="lazy" style="object-position:center top"></span><span class="tx">
+  <h3>Canva AI is dead. Long live Cora</h3>
+  <p>Canva paused its big AI launch, rebuilt it from scratch and came back with Cora, one agent that builds whole projects inside Canva. Here is what it does, with screenshots from Canva&#x27;s launch.</p>
+  <span class="meta">17 December 2026 &middot; 4 min read</span>
+</span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="ask">
+    <div><span class="hand">stuck on something?</span>
+      <h2>Want a second<br><span class="o">pair of eyes?</span></h2>
+      <p>Portfolio reviews, product UX audits and 1:1 mentoring. Book 15 minutes and show me what you're working on.</p></div>
+    <div class="cta-wrap">
+      <div class="sp" aria-hidden="true"><i class="sp-leg l"></i><i class="sp-leg r"></i><i class="sp-body"></i><i class="sp-head"></i></div>
+      <a class="book-btn" href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener"><img src="/resources/assets/hammad.jpg" alt=""><span>Book a call with me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="bottom">
+    <div><a href="/resources/#playbooks">Playbooks</a><a href="/resources/#plugins">Plugins</a><a href="/articles/">Articles</a><a href="/resources/#about">About</a><a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/hammad.dezign/" target="_blank" rel="noopener">Instagram</a></div>
+    <span>&copy; 2026 Hammad Mahmood</span>
+  </div>
+</div></footer>
+<script>
+// nav: full width at the top, a floating pill once you scroll (same as the main page)
+(function(){var n=document.querySelector('.nav');function s(){n.classList.toggle('scrolled',scrollY>24)}addEventListener('scroll',s,{passive:true});s();})();
+// the spider sits on the call button. Legs: the same lazy swing as the phone version of the main page.
+// Head: turns toward your cursor only while you move it, then stays put.
+(function(){var sp=document.querySelector('.sp');if(!sp||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var h=sp.querySelector('.sp-head'),legs=[sp.querySelector('.sp-leg.l'),sp.querySelector('.sp-leg.r')];
+ var ta=0,ty=0,ha=0,hy=0,last=0,legT=0,vis=false;
+ addEventListener('pointermove',function(e){var r=sp.getBoundingClientRect(),dx=e.clientX-(r.left+42),dy=e.clientY-(r.top+50);
+  ta=Math.max(-20,Math.min(20,dx*.05));ty=Math.max(-3,Math.min(3,dy*.012))},{passive:true});
+ function f(now){if(!vis){last=0;return}var dt=last?Math.min(.05,(now-last)/1000):.016;last=now;
+  var k=Math.min(1,dt*6);ha+=(ta-ha)*k;hy+=(ty-hy)*k;
+  h.style.transform='translateY('+hy.toFixed(2)+'px) rotate('+ha.toFixed(2)+'deg)';
+  legT+=dt*3.4;
+  legs.forEach(function(leg,i){var a=Math.sin(legT+i*Math.PI)*40,z=Math.sin(legT*.5+i)*3;
+   leg.style.transform='perspective(90px) rotateX('+a.toFixed(1)+'deg) rotate('+(z+(i?-2:2)*Math.sin(legT+i*Math.PI)).toFixed(1)+'deg)'});
+  requestAnimationFrame(f)}
+ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(f)}).observe(sp);
+})();
+</script>
+</body>
+</html>
