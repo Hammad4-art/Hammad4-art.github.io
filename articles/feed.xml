@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>Studio Hammad articles</title><link>https://studiohammad.com/articles/</link>
-<description>Practical design articles by Hammad Mahmood, senior product designer.</description><language>en</language>
-<item><title>Designing for AI shoppers: your users now include bots</title><link>https://studiohammad.com/articles/designing-for-ai-shoppers/</link><guid>https://studiohammad.com/articles/designing-for-ai-shoppers/</guid><pubDate>Thu, 17 Dec 2026 09:00:00 +0500</pubDate><category>E-commerce UX</category><description>1 in 5 shoppers started in an AI tool this Cyber Week. What that means for e-commerce UX, and how to design a store that humans and AI agents can both use.</description></item>
-<item><title>DESIGN.md isn&#x27;t enough: how I move a big design system into Claude</title><link>https://studiohammad.com/articles/design-md-isnt-enough/</link><guid>https://studiohammad.com/articles/design-md-isnt-enough/</guid><pubDate>Thu, 17 Dec 2026 09:00:00 +0500</pubDate><category>Design systems</category><description>One DESIGN.md file works until your design system gets big. Here&#x27;s how I split rules from components so every AI agent pulls from one coded library.</description></item>
-</channel></rss>

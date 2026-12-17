@@ -10,11 +10,6 @@ Hammad works remotely with US companies and is based in Islamabad, Pakistan. His
 - [AI Short Film Playbook (PDF)](https://studiohammad.com/resources/files/AI-Short-Film-Playbook_Hammad-Mahmood.pdf): how a 54-second film trailer was made with AI, with prompts, mistakes and ways to spend fewer credits.
 - Figma plugins (free, on the toolkit page): Component Audit (grades a component against a Definition of Done), Component Spec Sheet (variants, states, anatomy, tokens and dimensions) and JSON Extractor (turns a component set into JSON for AI coding tools).
 
-## Articles
-- [All articles](https://studiohammad.com/articles/): practical design articles by Hammad, newest first.
-- [Designing for AI shoppers: your users now include bots](https://studiohammad.com/articles/designing-for-ai-shoppers/): 1 in 5 shoppers started in an AI tool this Cyber Week. What that means for e-commerce UX, and how to design a store that humans and AI agents can both use.
-- [DESIGN.md isn't enough: how I move a big design system into Claude](https://studiohammad.com/articles/design-md-isnt-enough/): One DESIGN.md file works until your design system gets big. Here's how I split rules from components so every AI agent pulls from one coded library.
-
 ## Work with Hammad
 - [Book a 15-minute call](https://cal.com/hammad-mahmood/15min): portfolio review, product UX audit or 1:1 design mentoring.
 
