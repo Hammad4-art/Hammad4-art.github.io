@@ -272,7 +272,12 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:500 14px/1 "Satoshi",sans-serif;color:var(--body);background:var(--card);border:0;border-radius:999px;padding:10px 15px;box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
-.card .lab{align-self:flex-start;font:600 12px/1 "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-text);background:#FFF1E8;border-radius:8px;padding:7px 10px;margin-bottom:14px}
+.card .lab{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;font:600 12.5px/1 "Poppins",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-text);margin-bottom:14px}
+.card .lab::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);animation:ping 1.8s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(254,89,0,.55)}80%,100%{box-shadow:0 0 0 9px rgba(254,89,0,0)}}
+@media (prefers-reduced-motion:reduce){.card .lab::before{animation:none}}
+/* keep reading: a swipeable row on phones, so the page stays short */
+@media (max-width:640px){.more .cards{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;gap:14px;margin:22px -22px 0;padding:4px 22px 18px;scrollbar-width:none}.more .cards::-webkit-scrollbar{display:none}.more .card{flex:0 0 80%;scroll-snap-align:start}.more .card:hover{transform:none}.more .card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .card.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:34px;border-radius:28px}
 .card.feat .cv{position:relative;aspect-ratio:16/10}
 .card.feat .cv img{position:absolute;inset:0}
@@ -302,6 +307,34 @@ h1 .o,.sec-h .o{color:var(--orange)}
 .hero{padding:44px 0 6px}
 .hero .dek{margin-top:16px}
 
+/* booking modal: same as the main page (Cal.com inside our own popup) */
+  .bm-lock,.bm-lock body{overflow:hidden}
+  .bm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(247,247,247,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .35s ease,backdrop-filter .35s ease,-webkit-backdrop-filter .35s ease;cursor:auto}
+  .bm.open{background:rgba(247,247,247,.28);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+  .bm[hidden]{display:none}
+  .bm-panel{position:relative;display:flex;flex-direction:column;width:min(1020px,100%);max-height:calc(100vh - 48px);overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 40px 90px -30px rgba(23,19,15,.45),0 14px 30px -14px rgba(23,19,15,.25),0 0 0 1px rgba(23,19,15,.06);will-change:transform,clip-path}
+  .bm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 10px 22px;flex:none}
+  .bm-body{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:0 18px 14px}
+  .bm-close{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease}
+  .bm-title{display:flex;align-items:center;gap:10px;font:600 15px/1 "Poppins",sans-serif;color:var(--ink)}
+  .bm-title img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .bm-close svg{width:18px;height:18px}
+  .bm-close:hover,.bm-close:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(90deg)}
+  .bm-load{position:absolute;inset:0 18px 14px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:420px;font:500 15px/1 "Satoshi",sans-serif;color:var(--muted)}
+  .bm-load span{width:22px;height:22px;border-radius:50%;border:2.5px solid #F1D6C6;border-top-color:var(--orange);animation:spin .8s linear infinite}
+  .bm.ready .bm-load{display:none}
+  #calInline{position:relative;z-index:1;width:100%;min-height:420px}
+  /* phones: a full-screen sheet; the calendar scrolls inside itself, so a swipe always moves the dates and times */
+  @media (max-width:720px){
+    .bm{padding:0;place-items:stretch}
+    .bm-panel{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0}
+    .bm-head{padding:calc(10px + env(safe-area-inset-top)) 12px 8px 16px;border-bottom:1px solid var(--line)}
+    .bm-body{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .bm-load{inset:0}
+    #calInline{flex:1;min-height:0;height:100%}
+    #calInline iframe{height:100%!important;padding-bottom:env(safe-area-inset-bottom)}
+  }
+@keyframes spin{to{transform:rotate(360deg)}}
 /* footer: minimal, with the spider sitting on the call button */
 .foot{position:relative;overflow:hidden;margin-top:110px;padding:64px 0 40px;background:#17130F;color:#F3EDE6;border-radius:40px 40px 0 0}
 .foot .dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 70% 75% at 50% 42%,#000 20%,transparent 78%)}
@@ -344,7 +377,7 @@ h1 .o,.sec-h .o{color:var(--orange)}
     <div>
       <h1>How to train Claude on your design system (DESIGN.md isn&#x27;t enough)</h1>
       <p class="dek">To teach Claude your design system, split it in two: a DESIGN.md for the rules and a coded component library it pulls from. Here&#x27;s my 4-step process.</p>
-      <div class="byline"><div class="who"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer</span></div><p class="when"><time datetime="2026-12-17">17 Dec, 2026</time><span class="rt"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.6V8l2.3 1.5"/></svg>6 min<span class="sr"> read</span></span></p></div>
+      <div class="byline"><div class="who"><img src="/resources/assets/hammad.jpg" alt="" width="44" height="44"><span><b>Hammad Mahmood</b>Senior Product Designer</span></div></div>
     </div>
     <figure class="cover"><img src="cover.jpg" alt="DESIGN.md isn&#x27;t enough: a robot holding a DESIGN.md page, buried in Lego bricks, next to Hammad with his arms crossed" width="960" height="1200" fetchpriority="high"></figure>
   </header>
@@ -449,7 +482,7 @@ Add this component to our component library.
 <p>Creatives break the rules, and that's where new things come from. If you're somebody who loves to follow rules, be ready, because AI is coming for you.</p>
 <p>Think I'm wrong? Tell me on <a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener">LinkedIn</a>. And if you want the whole process as a PDF with the plugin, grab the Design System Playbook from my <a href="/resources/">free toolkit</a>.</p>
 </section>
-
+<p class="updated">Published <time datetime="2026-12-17">17 Dec, 2026</time></p>
       <section class="author" aria-labelledby="about-h">
         <img src="/resources/assets/hammad.jpg" alt="Hammad Mahmood" width="76" height="76">
         <div>
@@ -531,6 +564,91 @@ Add this component to our component library.
   requestAnimationFrame(f)}
  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)requestAnimationFrame(f)}).observe(sp);
 })();
+</script>
+<div class="bm" id="bookModal" hidden role="dialog" aria-modal="true" aria-label="Book a 15 minute call">
+  <div class="bm-panel">
+    <div class="bm-head">
+      <div class="bm-title"><img src="/resources/assets/hammad.jpg" alt=""><span>Book a 15 min call</span></div>
+      <button type="button" class="bm-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="bm-body">
+      <div class="bm-load" aria-hidden="true"><span></span>Loading the calendar</div>
+      <div id="calInline"></div>
+    </div>
+  </div>
+</div>
+<script>
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  (() => {
+    const modal = document.getElementById('bookModal'), panel = modal.querySelector('.bm-panel'), closeBtn = modal.querySelector('.bm-close');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let loaded = false, opener = null, anim = null;
+    const load = () => {
+      if (loaded) return; loaded = true;
+      Cal("init", "call", { origin: "https://app.cal.com" });
+      Cal.ns.call("inline", { elementOrSelector: "#calInline", calLink: "hammad-mahmood/15min", config: { layout: "month_view", theme: "light" } });
+      Cal.ns.call("ui", { theme: "light", hideEventTypeDetails: matchMedia("(max-width:720px)").matches, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#FE5900" } } });
+      // keep the spinner up until the calendar has actually drawn (Cal tells us), with a fallback in case that message never comes
+      Cal.ns.call("on", { action: "linkReady", callback: () => modal.classList.add('ready') });
+      const watch = new MutationObserver(() => { const f = document.querySelector('#calInline iframe'); if (f) { watch.disconnect(); f.addEventListener('load', () => setTimeout(() => modal.classList.add('ready'), 3500)); } });
+      watch.observe(document.getElementById('calInline'), { childList: true, subtree: true });
+    };
+    addEventListener('load', () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : load()), 600));
+
+    // Genie: the panel pours out of the button that opened it and folds back into it on close.
+    // It scales from the button's own position, so the motion always heads straight for the button.
+    const phone = matchMedia('(max-width:720px)');
+    const genie = (from, open) => {
+      anim && anim.cancel();
+      if (phone.matches) {   // phones: the sheet simply slides up and back down
+        anim = panel.animate(open ? [{ transform: 'translateY(100%)' }, { transform: 'none' }] : [{ transform: 'none' }, { transform: 'translateY(100%)' }],
+          { duration: open ? 420 : 320, easing: open ? 'cubic-bezier(.22,.9,.3,1)' : 'cubic-bezier(.5,0,.75,.3)', fill: open ? 'none' : 'forwards' });
+        return anim.finished;
+      }
+      const p = panel.getBoundingClientRect(), b = from ? from.getBoundingClientRect() : { left: p.left + p.width / 2, top: innerHeight, width: 0, height: 0 };
+      const ox = b.left + b.width / 2 - p.left, oy = b.top + b.height / 2 - p.top;
+      panel.style.transformOrigin = `${ox}px ${oy}px`;
+      const up = oy < p.height / 2, fx = Math.min(Math.max(ox / p.width * 100, 8), 92).toFixed(1);
+      const tip = (w) => up
+        ? `polygon(${fx - w}% 0, ${+fx + w}% 0, 100% 100%, 0 100%)`
+        : `polygon(0 0, 100% 0, ${+fx + w}% 100%, ${fx - w}% 100%)`;
+      const full = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
+      const a = { transform: 'scale(.1, .03)', clipPath: tip(8), opacity: 0 };
+      const m = { transform: 'scale(.62, .5)', clipPath: tip(30), opacity: 1 };
+      const z = { transform: 'scale(1, 1)', clipPath: full, opacity: 1 };
+      anim = open
+        ? panel.animate([{ ...a, offset: 0 }, { ...m, offset: .42 }, { ...z, offset: 1 }], { duration: 560, easing: 'cubic-bezier(.22,.9,.3,1)' })
+        : panel.animate([{ ...z, offset: 0 }, { ...m, offset: .58 }, { ...a, offset: 1 }], { duration: 460, easing: 'cubic-bezier(.5,0,.75,.3)', fill: 'forwards' });
+      return anim.finished;
+    };
+    // move focus in and out of the popup only for keyboard users; after a click or tap it would leave the button looking pressed
+    let viaKeys = false;
+    addEventListener('keydown', e => { if (e.key !== 'Escape') viaKeys = true; }, true);   // Escape alone just closes it
+    addEventListener('pointerdown', () => { viaKeys = false; }, true);
+    const show = from => {
+      load(); opener = from;
+      modal.hidden = false; document.documentElement.classList.add('bm-lock');
+      requestAnimationFrame(() => modal.classList.add('open'));
+      if (!reduce) genie(from, true).then(() => { anim && anim.cancel(); anim = null; }, () => {});
+      if (viaKeys) closeBtn.focus({ preventScroll: true });
+    };
+    const hide = async () => {
+      if (modal.hidden) return;
+      modal.classList.remove('open');
+      if (!reduce) { try { await genie(opener, false); } catch (e) {} } else await new Promise(r => setTimeout(r, 200));
+      modal.hidden = true; document.documentElement.classList.remove('bm-lock');
+      anim && anim.cancel();
+      if (opener && viaKeys) opener.focus({ preventScroll: true });
+      else if (document.activeElement && document.activeElement !== document.body && modal.contains(document.activeElement)) document.activeElement.blur();
+    };
+    document.querySelectorAll('a[href^="https://cal.com/hammad-mahmood"]').forEach(a => a.addEventListener('click', e => {
+      if (!window.Cal) return;   // fall back to the link
+      e.preventDefault(); show(a);
+    }));
+    closeBtn.addEventListener('click', hide);
+    modal.addEventListener('click', e => { if (e.target === modal) hide(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  })();
 </script>
 </body>
 </html>
