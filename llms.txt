@@ -12,6 +12,7 @@ Hammad works remotely with US companies and is based in Islamabad, Pakistan. His
 
 ## Articles
 - [All articles](https://studiohammad.com/articles/): practical design articles by Hammad, newest first.
+- [Elyx: the free design tool built for AI agents, explained](https://studiohammad.com/articles/elyx-design-tool/): Elyx saves every design as a plain-text file in your repo, so Claude Code and Codex can read and edit it. What it does, what it costs, how to start.
 - [Claude Duet: what it is and how designers can use it](https://studiohammad.com/articles/claude-duet/): Claude Duet is a proactive agent that briefs you each morning, works in its own cloud browser and asks before it acts. Who gets it and how I'd use it.
 - [ChatGPT Skydive: what it is and how designers can use it](https://studiohammad.com/articles/chatgpt-skydive/): OpenAI's Skydive lets ChatGPT see your Mac screen and click, type and draw for you. What it does, who gets it, what it costs, and how I'd use it in design work.
 - [Canva AI is dead. Long live Cora](https://studiohammad.com/articles/canva-ai-is-dead/): Canva paused its big AI launch, rebuilt it from scratch and came back with Cora, one agent that builds whole projects inside Canva. Here is what it does, with screenshots from Canva's launch.
