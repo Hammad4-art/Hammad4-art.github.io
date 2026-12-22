@@ -12,6 +12,7 @@ Hammad works remotely with US companies and is based in Islamabad, Pakistan. His
 
 ## Articles
 - [All articles](https://studiohammad.com/articles/): practical design articles by Hammad, newest first.
+- [Figma plugin in ChatGPT: how to use it, step by step](https://studiohammad.com/articles/figma-plugin-in-chatgpt/): Figma's live canvas now opens inside ChatGPT. How to install the plugin, what to ask it, which credits each action uses, and what to check by hand.
 - [Figma Sites is shutting down: how to move your site in time](https://studiohammad.com/articles/figma-sites-shutting-down/): Figma Sites goes offline on 1 February 2027. How to move your site to Figma Make for free, keep your domain, and what to check before you publish.
 - [Elyx: the free design tool built for AI agents, explained](https://studiohammad.com/articles/elyx-design-tool/): Elyx saves every design as a plain-text file in your repo, so Claude Code and Codex can read and edit it. What it does, what it costs, how to start.
 - [Claude Duet: what it is and how designers can use it](https://studiohammad.com/articles/claude-duet/): Claude Duet is a proactive agent that briefs you each morning, works in its own cloud browser and asks before it acts. Who gets it and how I'd use it.
