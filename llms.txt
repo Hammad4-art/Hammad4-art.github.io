@@ -9,6 +9,7 @@ Hammad works remotely with US companies and is based in Islamabad, Pakistan. His
 - [Design System Playbook (PDF)](https://studiohammad.com/resources/files/Design-System-Playbook_Hammad-Mahmood.pdf): from a Figma file to a coded component library that AI agents can pull from.
 - [AI Short Film Playbook (PDF)](https://studiohammad.com/resources/files/AI-Short-Film-Playbook_Hammad-Mahmood.pdf): how a 54-second film trailer was made with AI, with prompts, mistakes and ways to spend fewer credits.
 - Figma plugins (free, on the toolkit page): Component Audit (grades a component against a Definition of Done), Component Spec Sheet (variants, states, anatomy, tokens and dimensions) and JSON Extractor (turns a component set into JSON for AI coding tools).
+- [Reverse Engineer Reel (Claude skill)](https://studiohammad.com/resources/skills/reverse-engineer-reel/): breaks any reel down frame by frame (motion, cuts, captions, sound) and helps rebuild the style with your own story. Free, MIT licence.
 
 ## Articles
 - [All articles](https://studiohammad.com/articles/): practical design articles by Hammad, newest first.
