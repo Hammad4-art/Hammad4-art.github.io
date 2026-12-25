@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="Nano Banana 3 splits images into layers, recolours with hex codes and outputs SVG. What&#x27;s new, where to use it, and my real test as a product designer.">
 <meta name="twitter:image" content="https://studiohammad.com/articles/whats-new-in-nano-banana-3/og.png">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-25">
 <meta property="article:author" content="Hammad Mahmood">
 <meta property="article:section" content="Design tools">
 <meta property="article:tag" content="Nano Banana 3">
@@ -47,7 +47,7 @@
    "headline": "What's new in Nano Banana 3, and how designers can use it",
    "description": "Nano Banana 3 splits images into layers, recolours with hex codes and outputs SVG. What's new, where to use it, and my real test as a product designer.",
    "datePublished": "2026-12-17",
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-25",
    "inLanguage": "en",
    "author": {
     "@id": "https://studiohammad.com/#hammad"
@@ -60,7 +60,7 @@
    "image": "https://studiohammad.com/articles/whats-new-in-nano-banana-3/og.png",
    "articleSection": "Design tools",
    "keywords": "Nano Banana 3, Google Gemini, AI image generation, Figma, Photoshop, graphic design",
-   "wordCount": 928
+   "wordCount": 1059
   },
   {
    "@type": "Person",
@@ -417,8 +417,12 @@ h1 .o,.sec-h .o{color:var(--orange)}
 <div class="table"><table><thead><tr><th>Feature</th><th>What it means for you</th></tr></thead><tbody><tr><td>Split any image into layers</td><td>Background, objects and text come apart into separate layers, and it fills in what was hidden behind them.</td></tr><tr><td>Isolate anything</td><td>Tap, doodle or describe the thing you want, and it picks just that.</td></tr><tr><td>Hex colour and font control</td><td>&quot;Make the jacket #FE5900&quot; works. You can also restyle text by naming a font.</td></tr><tr><td>Transparent backgrounds</td><td>Stickers, icons and cut-out subjects, ready to drop into a design.</td></tr><tr><td>SVG output</td><td>Vector output with live, editable text, through the API or Google Flow.</td></tr><tr><td>Scene-aware edits</td><td>Shadows, reflections and labels that wrap around curved surfaces.</td></tr><tr><td>Consistency</td><td>Keeps the same subject, style or brand across many images, using multiple reference images.</td></tr><tr><td>Text rendering and translation</td><td>Clean, readable text in images, and it can translate copy inside an existing visual.</td></tr><tr><td>Resolution</td><td>Native 1K and 2K, with upscaling up to 4K and 8K.</td></tr></tbody></table></div>
 <p>Every image it makes carries Google's invisible SynthID watermark and C2PA Content Credentials, so it can be identified as AI-made.</p>
 <h2 id="where-you-can-use-it">Where you can use it</h2>
-<div class="table"><table><thead><tr><th>Who</th><th>Where</th></tr></thead><tbody><tr><td>Everyone (18+)</td><td>The <a href="https://gemini.google.com/images" target="_blank" rel="noopener">Gemini app</a>, Google Search, Gemini Notebook</td></tr><tr><td>Google AI Pro and Ultra subscribers</td><td>Google Docs, Slides, Drive, Google Pics, and extra tools in Google Flow</td></tr><tr><td>Designers on other tools</td><td>Rolling out in Adobe, Figma Weave, Comfy and others</td></tr><tr><td>Developers</td><td>The Gemini API (paid tier) and <a href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" target="_blank" rel="noopener">Google AI Studio</a>. The model id is <code>gemini-nano-banana-3</code>.</td></tr></tbody></table></div>
-<p>Google hasn't published free-tier limits or a price list on the pages I checked, so expect those to change.</p>
+<div class="table"><table><thead><tr><th>Who</th><th>Where</th></tr></thead><tbody><tr><td>Everyone (18+ in some products)</td><td>The <a href="https://gemini.google.com/images" target="_blank" rel="noopener">Gemini app</a>, Google Search, Gemini Notebook</td></tr><tr><td>Google AI Pro and Ultra subscribers</td><td>Google Docs, Slides, Drive, Google Pics, and extra tools in Google Flow</td></tr><tr><td>Designers on other tools</td><td>Rolling out in Adobe, Figma Weave, Comfy and others</td></tr><tr><td>Developers</td><td>The Gemini API (paid tier) and <a href="https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3" target="_blank" rel="noopener">Google AI Studio</a>. The model id is <code>gemini-nano-banana-3</code>.</td></tr></tbody></table></div>
+<h3 id="what-does-it-cost">What does it cost?</h3>
+<p>Trying it in the Gemini app is free. Google doesn't give an exact number of images per day. Its <a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener">limits page</a> says usage refreshes every 5 hours until you reach a weekly limit, and paid plans get more: 2x on AI Plus and 4x on AI Pro.</p>
+<p>The API has no free tier for this model. These are the standard prices on <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Google's pricing page</a>, as of 25 December 2026:</p>
+<div class="table"><table><thead><tr><th>Image size</th><th>Price per image</th></tr></thead><tbody><tr><td>1K</td><td>$0.0336</td></tr><tr><td>2K</td><td>$0.0504</td></tr><tr><td>4K</td><td>$0.113</td></tr><tr><td>8K</td><td>$0.3402</td></tr></tbody></table></div>
+<p>So 100 drafts at 1K cost about $3.36, and 100 at 8K cost about $34. Explore small, then make only the final one big. If you can wait for the results, batch requests are half the price.</p>
 <h2 id="here-s-what-it-s-crazy-good-at">Here's what it's crazy good at</h2>
 <ul><li><strong>Splitting any image into layers</strong>, no matter how it was made.</li><li><strong>Keeping the one element you love</strong> and dropping the rest.</li><li><strong>Dropping an element onto a subject</strong> so it wraps around it. That used to be hours in Photoshop.</li></ul>
 <p>Now read that list again.</p>
@@ -433,9 +437,9 @@ h1 .o,.sec-h .o{color:var(--orange)}
 <p>Tools don't replace each other. They stack.</p>
 <p>The one I'm actually watching? Claude. A lot of designers are already designing inside it, and that design can go straight into Claude Code as a working app. It's not there yet. But it's closer than any &quot;goodbye Figma&quot; post. If you want to see how I already use Claude with a design system, read <a href="/articles/how-to-train-claude-on-your-design-system/">how to train Claude on your design system</a>.</p>
 <h2 id="pros-and-cons">Pros and cons</h2>
-<div class="table"><table><thead><tr><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Layers from any flat image</td><td>It edits and remixes. The idea is still yours to bring.</td></tr><tr><td>Exact hex colours and named fonts</td><td>SVG output only through the API or Google Flow for now</td></tr><tr><td>Transparent assets in one step</td><td>No published free-tier limits or prices yet</td></tr><tr><td>Free to try in the Gemini app</td><td>Not a product design tool: no states, components or handoff</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Layers from any flat image</td><td>It edits and remixes. The idea is still yours to bring.</td></tr><tr><td>Exact hex colours and named fonts</td><td>SVG output only through the API or Google Flow for now</td></tr><tr><td>Transparent assets in one step</td><td>No exact daily image count for the free app, and no free API tier</td></tr><tr><td>Free to try in the Gemini app</td><td>Not a product design tool: no states, components or handoff</td></tr></tbody></table></div>
 <p>Would you use this for your next poster? Tell me on <a href="https://www.linkedin.com/in/hammad-mahmood/" target="_blank" rel="noopener">LinkedIn</a>. And if you want help putting AI tools into your design workflow, <a href="https://cal.com/hammad-mahmood/15min" target="_blank" rel="noopener">book a 15-minute call</a>.</p>
-<p class="updated">Published <time datetime="2026-12-17">17 Dec, 2026</time></p>
+<p class="updated">Published <time datetime="2026-12-17">17 Dec, 2026</time> · Updated <time datetime="2026-12-25">25 Dec, 2026</time></p>
       <section class="author" aria-labelledby="about-h">
         <img src="/resources/assets/hammad-160.webp" alt="Hammad Mahmood" width="76" height="76">
         <div>
